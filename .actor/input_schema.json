@@ -1,0 +1,82 @@
+{
+  "title": "WordPress Plugin Intelligence Input",
+  "description": "Audit WordPress.org plugins in bulk via discovery filters or exact slugs using the official Plugins API v1.2 (zero browsers, zero proxies, zero LLMs).",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Audit Mode",
+      "type": "string",
+      "description": "Choose 'discovery' to query WordPress.org by search/tag/author/browse, or 'slugs' to audit an exact agency stack list.",
+      "enum": ["discovery", "slugs"],
+      "enumTitles": ["Discovery (Query WP.org)", "Exact Slugs (Stack Audit)"],
+      "default": "discovery",
+      "editor": "select"
+    },
+    "slugs": {
+      "title": "Plugin Slugs (for 'slugs' mode)",
+      "type": "array",
+      "description": "Exact WordPress.org plugin slugs (e.g. woocommerce, contact-form-7, akismet).",
+      "editor": "stringList",
+      "prefill": ["woocommerce", "akismet", "contact-form-7"]
+    },
+    "search": {
+      "title": "Search Keyword",
+      "type": "string",
+      "description": "Optional keyword search (maps to request[search]). Note: WP.org API ignores 'tag' when 'search' is set.",
+      "editor": "textfield",
+      "example": "seo"
+    },
+    "tag": {
+      "title": "Plugin Tag",
+      "type": "string",
+      "description": "Optional WordPress.org plugin tag (maps to request[tag]; ignored if 'search' is set).",
+      "editor": "textfield",
+      "example": "woocommerce"
+    },
+    "author": {
+      "title": "Author Username",
+      "type": "string",
+      "description": "Optional WordPress.org author username (maps to request[author]).",
+      "editor": "textfield",
+      "example": "automattic"
+    },
+    "browse": {
+      "title": "Browse List",
+      "type": "string",
+      "description": "WordPress.org browse preset used when search, tag, and author are empty.",
+      "enum": ["popular", "new", "updated", "top-rated", "featured"],
+      "enumTitles": ["Popular", "New", "Recently Updated", "Top Rated", "Featured"],
+      "default": "popular",
+      "editor": "select"
+    },
+    "minActiveInstalls": {
+      "title": "Min Active Installs",
+      "type": "integer",
+      "description": "Keep only plugins with at least this many active installs.",
+      "default": 0,
+      "minimum": 0
+    },
+    "onlyStaleOrAbandoned": {
+      "title": "Only Stale or Abandoned (>= 365 days)",
+      "type": "boolean",
+      "description": "Filter output to plugins not updated in 365 days or more.",
+      "default": false
+    },
+    "maxPlugins": {
+      "title": "Max Plugins",
+      "type": "integer",
+      "description": "Maximum number of plugin records to emit (1–2000).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 2000
+    },
+    "currentWpVersion": {
+      "title": "Current WordPress Version",
+      "type": "string",
+      "description": "Major.minor WordPress release used to evaluate tested compatibility (e.g. '6.8').",
+      "default": "6.8",
+      "editor": "textfield"
+    }
+  }
+}

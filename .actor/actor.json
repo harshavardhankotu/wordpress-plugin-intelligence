@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "wordpress-plugin-intelligence",
+  "title": "WordPress Plugin Intelligence & Acquisition Auditor",
+  "description": "Browserless WordPress.org Plugin Intelligence auditor. Extracts active installs, WP/PHP compatibility, support resolution, maintenance risk flags & acquisition signals via the official WP.org API v1.2.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "ts-empty"
+  },
+  "defaultMemoryMbytes": 256,
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

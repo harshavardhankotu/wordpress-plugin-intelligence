@@ -1,0 +1,25 @@
+{
+  "name": "wordpress-plugin-intelligence",
+  "version": "1.0.0",
+  "description": "Browserless TypeScript Apify Actor that audits WordPress.org plugins via API v1.2 for installs, compatibility, maintenance risk, and acquisition signals.",
+  "type": "module",
+  "main": "dist/main.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/main.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "apify": "^3.2.6",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

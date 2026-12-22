@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "WordPress Plugin Intelligence Output",
+  "description": "Structured dataset of WordPress.org plugin metrics and a run-level SUMMARY record.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Plugin Audit Results",
+      "description": "Flat, CSV/JSON-ready dataset with one record per audited plugin.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "Run totals including abandoned, stale, untested, and acquisition-signal counts.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

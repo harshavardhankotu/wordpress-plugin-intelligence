@@ -1,0 +1,161 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {
+      "slug": { "type": "string" },
+      "name": { "type": "string" },
+      "version": { "type": ["string", "null"] },
+      "author": { "type": ["string", "null"] },
+      "authorProfile": { "type": ["string", "null"] },
+      "homepage": { "type": ["string", "null"] },
+      "pluginUrl": { "type": "string" },
+      "shortDescription": { "type": ["string", "null"] },
+      "tags": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "activeInstalls": { "type": "number" },
+      "downloaded": { "type": ["number", "null"] },
+      "ratingPct": { "type": ["number", "null"] },
+      "ratingStars": { "type": ["number", "null"] },
+      "numRatings": { "type": "number" },
+      "supportThreads": { "type": ["number", "null"] },
+      "supportThreadsResolved": { "type": ["number", "null"] },
+      "supportResolutionRatePct": { "type": ["number", "null"] },
+      "requiresWp": { "type": ["string", "null"] },
+      "testedUpToWp": { "type": ["string", "null"] },
+      "requiresPhp": { "type": ["string", "null"] },
+      "addedDate": { "type": ["string", "null"] },
+      "lastUpdatedIso": { "type": ["string", "null"] },
+      "daysSinceLastUpdate": { "type": ["number", "null"] },
+      "isTestedOnCurrentWp": { "type": "boolean" },
+      "maintenanceStatus": {
+        "type": "string",
+        "enum": ["ACTIVE", "AGING", "STALE_1Y", "ABANDONED_2Y_PLUS", "UNKNOWN"]
+      },
+      "riskFlags": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "acquisitionSignal": { "type": "boolean" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "description": "Plugin adoption, ratings, WordPress compatibility, maintenance status, and acquisition signal.",
+      "transformation": {
+        "fields": [
+          "slug",
+          "name",
+          "pluginUrl",
+          "version",
+          "activeInstalls",
+          "ratingStars",
+          "numRatings",
+          "testedUpToWp",
+          "isTestedOnCurrentWp",
+          "maintenanceStatus",
+          "acquisitionSignal"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "slug": { "label": "Slug", "format": "text" },
+          "name": { "label": "Plugin Name", "format": "text" },
+          "pluginUrl": { "label": "WP.org URL", "format": "link" },
+          "version": { "label": "Version", "format": "text" },
+          "activeInstalls": { "label": "Active Installs", "format": "number" },
+          "ratingStars": { "label": "Stars", "format": "number" },
+          "numRatings": { "label": "Ratings", "format": "number" },
+          "testedUpToWp": { "label": "Tested WP", "format": "text" },
+          "isTestedOnCurrentWp": { "label": "WP Current OK", "format": "boolean" },
+          "maintenanceStatus": { "label": "Maintenance", "format": "text" },
+          "acquisitionSignal": { "label": "Acquisition", "format": "boolean" }
+        }
+      }
+    },
+    "maintenance_risk": {
+      "title": "Maintenance & Risk",
+      "description": "Update recency, WordPress/PHP compatibility, support responsiveness, and risk flags.",
+      "transformation": {
+        "fields": [
+          "slug",
+          "name",
+          "maintenanceStatus",
+          "daysSinceLastUpdate",
+          "lastUpdatedIso",
+          "requiresWp",
+          "testedUpToWp",
+          "requiresPhp",
+          "isTestedOnCurrentWp",
+          "supportThreads",
+          "supportThreadsResolved",
+          "supportResolutionRatePct",
+          "riskFlags"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "slug": { "label": "Slug", "format": "text" },
+          "name": { "label": "Plugin Name", "format": "text" },
+          "maintenanceStatus": { "label": "Status", "format": "text" },
+          "daysSinceLastUpdate": { "label": "Days Stale", "format": "number" },
+          "lastUpdatedIso": { "label": "Last Updated", "format": "text" },
+          "requiresWp": { "label": "Req WP", "format": "text" },
+          "testedUpToWp": { "label": "Tested WP", "format": "text" },
+          "requiresPhp": { "label": "Req PHP", "format": "text" },
+          "isTestedOnCurrentWp": { "label": "Current WP OK", "format": "boolean" },
+          "supportThreads": { "label": "Threads", "format": "number" },
+          "supportThreadsResolved": { "label": "Resolved", "format": "number" },
+          "supportResolutionRatePct": { "label": "Resolution %", "format": "number" },
+          "riskFlags": { "label": "Risk Flags", "format": "text" }
+        }
+      }
+    },
+    "acquisition_signals": {
+      "title": "Acquisition Signals",
+      "description": "High-install plugins showing staleness or weak support resolution — potential rebuild or acquisition targets.",
+      "transformation": {
+        "fields": [
+          "slug",
+          "name",
+          "pluginUrl",
+          "homepage",
+          "author",
+          "activeInstalls",
+          "downloaded",
+          "ratingStars",
+          "supportResolutionRatePct",
+          "daysSinceLastUpdate",
+          "maintenanceStatus",
+          "acquisitionSignal",
+          "riskFlags"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "slug": { "label": "Slug", "format": "text" },
+          "name": { "label": "Plugin Name", "format": "text" },
+          "pluginUrl": { "label": "WP.org URL", "format": "link" },
+          "homepage": { "label": "Homepage", "format": "link" },
+          "author": { "label": "Author", "format": "text" },
+          "activeInstalls": { "label": "Active Installs", "format": "number" },
+          "downloaded": { "label": "Downloads", "format": "number" },
+          "ratingStars": { "label": "Stars", "format": "number" },
+          "supportResolutionRatePct": { "label": "Resolution %", "format": "number" },
+          "daysSinceLastUpdate": { "label": "Days Stale", "format": "number" },
+          "maintenanceStatus": { "label": "Maintenance", "format": "text" },
+          "acquisitionSignal": { "label": "Acquisition", "format": "boolean" },
+          "riskFlags": { "label": "Risk Flags", "format": "text" }
+        }
+      }
+    }
+  }
+}
