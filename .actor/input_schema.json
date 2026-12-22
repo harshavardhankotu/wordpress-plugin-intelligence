@@ -8,8 +8,14 @@
       "title": "Audit Mode",
       "type": "string",
       "description": "Choose 'discovery' to query WordPress.org by search/tag/author/browse, or 'slugs' to audit an exact agency stack list.",
-      "enum": ["discovery", "slugs"],
-      "enumTitles": ["Discovery (Query WP.org)", "Exact Slugs (Stack Audit)"],
+      "enum": [
+        "discovery",
+        "slugs"
+      ],
+      "enumTitles": [
+        "Discovery (Query WP.org)",
+        "Exact Slugs (Stack Audit)"
+      ],
       "default": "discovery",
       "editor": "select"
     },
@@ -18,7 +24,11 @@
       "type": "array",
       "description": "Exact WordPress.org plugin slugs (e.g. woocommerce, contact-form-7, akismet).",
       "editor": "stringList",
-      "prefill": ["woocommerce", "akismet", "contact-form-7"]
+      "prefill": [
+        "woocommerce",
+        "akismet",
+        "contact-form-7"
+      ]
     },
     "search": {
       "title": "Search Keyword",
@@ -45,8 +55,20 @@
       "title": "Browse List",
       "type": "string",
       "description": "WordPress.org browse preset used when search, tag, and author are empty.",
-      "enum": ["popular", "new", "updated", "top-rated", "featured"],
-      "enumTitles": ["Popular", "New", "Recently Updated", "Top Rated", "Featured"],
+      "enum": [
+        "popular",
+        "new",
+        "updated",
+        "top-rated",
+        "featured"
+      ],
+      "enumTitles": [
+        "Popular",
+        "New",
+        "Recently Updated",
+        "Top Rated",
+        "Featured"
+      ],
       "default": "popular",
       "editor": "select"
     },
@@ -75,8 +97,9 @@
       "title": "Current WordPress Version",
       "type": "string",
       "description": "Major.minor WordPress release used to evaluate tested compatibility (e.g. '6.8').",
-      "default": "6.8",
-      "editor": "textfield"
+      "default": "7.2",
+      "editor": "textfield",
+      "prefill": "7.2"
     }
   }
 }
